@@ -1,0 +1,7 @@
+Immagini delle carte (mazzo bresciane) e retro:
+fonte: https://github.com/mhamilt/Italian-decks
+licenza: GPL-3.0
+
+Dal mazzo bresciane (52 carte) ho usato solo i valori 1-10 di ogni seme (40 carte),
+rinominate nel formato seme_valore.png (es. denari_5.png).
+Il retro e' stato rinominato in retro.png.

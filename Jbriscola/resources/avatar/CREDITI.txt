@@ -1,0 +1,3 @@
+Immagini avatar:
+fonte: uiFaces (https://www.uifaces.co) - abstract avatars
+file: avatar1.jpg, avatar2.jpg, avatar3.jpg, avatar4.jpg

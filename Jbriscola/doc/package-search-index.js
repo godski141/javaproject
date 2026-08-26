@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"jbriscola.controller"},{"l":"jbriscola.model"},{"l":"jbriscola.observer"},{"l":"jbriscola.view"}];updateSearchResults();

@@ -1,0 +1,266 @@
+classDiagram
+
+%% ===== OBSERVER PATTERN =====
+class Observer {
+    <<interface>>
+    +update(Observable origine, Object arg) void
+}
+
+class Observable {
+    -List~Observer~ observers
+    +addObserver(Observer o) void
+    +removeObserver(Observer o) void
+    #notifyObservers(Object arg) void
+}
+
+%% ===== ENUM =====
+class Seme {
+    <<enumeration>>
+    BASTONI
+    COPPE
+    DENARI
+    SPADE
+}
+
+class Evento {
+    <<enumeration>>
+    PARTITA_INIZIATA
+    CARTA_GIOCATA
+    PRESA_CHIUSA
+    CARTE_PESCATE
+    PARTITA_FINITA
+}
+
+%% ===== MODEL =====
+class Carta {
+    -Seme seme
+    -int valore
+    +Carta(Seme seme, int valore)
+    +getSeme() Seme
+    +getValore() int
+    +getPunti() int
+    +getForza() int
+    +equals(Object o) boolean
+    +hashCode() int
+    +toString() String
+}
+
+class Mazzo {
+    -List~Carta~ carte
+    +Mazzo()
+    +mescola() void
+    +pesca() Carta
+    +isVuoto() boolean
+    +carteRimaste() int
+}
+
+class Giocatore {
+    -String nome
+    -List~Carta~ mano
+    -List~Carta~ carteVinte
+    +Giocatore(String nome)
+    +getNome() String
+    +getMano() List~Carta~
+    +aggiungiInMano(Carta c) void
+    +giocaCarta(Carta c) void
+    +aggiungiCarteVinte(List~Carta~ prese) void
+    +getCarteVinte() List~Carta~
+    +haCarte() boolean
+    +scegliCarta(Tavolo tavolo, Seme briscola) Carta
+}
+
+class GiocatoreUmano {
+    +GiocatoreUmano(String nome)
+    +scegliCarta(Tavolo tavolo, Seme briscola) Carta
+}
+
+class GiocatoreAI {
+    +GiocatoreAI(String nome)
+    +scegliCarta(Tavolo tavolo, Seme briscola) Carta
+    -cartaPiuBassa(List~Carta~ mano) Carta
+    -vinceConQuesta(Carta c, Tavolo tavolo, Seme briscola) boolean
+}
+
+class Giocata {
+    -Giocatore giocatore
+    -Carta carta
+    +Giocata(Giocatore giocatore, Carta carta)
+    +getGiocatore() Giocatore
+    +getCarta() Carta
+}
+
+class Tavolo {
+    -List~Giocata~ giocate
+    +Tavolo()
+    +gioca(Giocatore g, Carta c) void
+    +getGiocate() List~Giocata~
+    +getCarte() List~Carta~
+    +getSemeApertura() Seme
+    +isVuoto() boolean
+    +pulisci() void
+    +raccogliCarte() List~Carta~
+    +vincitore(Seme briscola) Giocatore
+}
+
+class Squadra {
+    -String nome
+    -Giocatore primo
+    -Giocatore secondo
+    +Squadra(String nome, Giocatore primo, Giocatore secondo)
+    +getNome() String
+    +getPrimo() Giocatore
+    +getSecondo() Giocatore
+    +contiene(Giocatore g) boolean
+    +getPunti() int
+}
+
+class Partita {
+    -List~Giocatore~ giocatori
+    -Squadra squadraA
+    -Squadra squadraB
+    -Mazzo mazzo
+    -Tavolo tavolo
+    -Seme briscola
+    -Carta cartaBriscola
+    -int turno
+    -Giocatore primoDiMano
+    +Partita(Giocatore umano, List~GiocatoreAI~ bot)
+    +inizia() void
+    +giocatoreDiTurno() Giocatore
+    +giocaCarta(Carta c) void
+    +tavoloPieno() boolean
+    +chiudiPresa() void
+    +getBriscola() Seme
+    +getTavolo() Tavolo
+    +getGiocatori() List~Giocatore~
+    +getSquadraA() Squadra
+    +getSquadraB() Squadra
+    +isFinita() boolean
+    +vincitrice() Squadra
+}
+
+class Profilo {
+    -String nickname
+    -String avatar
+    -int giocate
+    -int vinte
+    -int perse
+    +Profilo(String nickname, String avatar)
+    +getNickname() String
+    +getAvatar() String
+    +setAvatar(String avatar) void
+    +getGiocate() int
+    +getVinte() int
+    +getPerse() int
+    +registraVittoria() void
+    +registraSconfitta() void
+    +setStatistiche(int giocate, int vinte, int perse) void
+}
+
+class GestoreProfili {
+    -List~Profilo~ profili
+    +GestoreProfili()
+    +getProfili() List~Profilo~
+    +trova(String nickname) Profilo
+    +crea(String nickname, String avatar) Profilo
+    +salva() void
+}
+
+%% ===== CONTROLLER =====
+class GameController {
+    -Partita partita
+    -GiocatoreUmano umano
+    -Profilo profilo
+    -GestoreProfili gestore
+    +GameController(Profilo profilo, GestoreProfili gestore)
+    +nuovaPartita(Observer view) void
+    +getPartita() Partita
+    +getUmano() GiocatoreUmano
+    +giocaUmano(Carta c) void
+}
+
+class AudioManager {
+    -static AudioManager instance
+    -AudioManager()
+    +static getInstance() AudioManager
+    +play(String nomeFile) void
+}
+
+%% ===== VIEW =====
+class JBriscola {
+    -CardLayout layout
+    -GestoreProfili gestore
+    +JBriscola()
+    +static main(String[] args) void
+}
+
+class ProfiloPanel {
+    -GestoreProfili gestore
+    -JComboBox elenco
+    -String avatarScelto
+    +ProfiloPanel(GestoreProfili gestore, Avvio avvio)
+    -costruisciScelteAvatar() void
+    -creaProfilo() void
+}
+
+class GiocoPanel {
+    -GameController controller
+    -Runnable tornaAlMenu
+    +GiocoPanel(GameController controller, Runnable tornaAlMenu)
+    +avvia() void
+    +update(Observable origine, Object arg) void
+}
+
+class CartaPanel {
+    -Carta carta
+    -boolean coperta
+    -float alpha
+    -float scala
+    +CartaPanel(Carta carta)
+    +popIn() void
+    +setScala(float s) void
+    +setCoperta(boolean coperta) void
+    +getCarta() Carta
+    +paintComponent(Graphics g) void
+}
+
+class Immagini {
+    +static carta(Carta c) ImageIcon
+    +static retro() ImageIcon
+    +static avatarDisponibili() List~String~
+    +static avatar(String nomeFile, int lato) ImageIcon
+}
+
+%% ===== RELAZIONI =====
+Observable <|-- Partita : extends
+Observer <|.. GiocoPanel : implements
+Giocatore <|-- GiocatoreUmano : extends
+Giocatore <|-- GiocatoreAI : extends
+
+Partita o-- "4" Giocatore : giocatori
+Partita o-- "2" Squadra : squadre
+Partita *-- Mazzo : mazzo
+Partita *-- Tavolo : tavolo
+Partita ..> Evento : notifica
+Mazzo o-- "40" Carta : carte
+Giocatore o-- Carta : mano
+Carta --> Seme : tipo
+Tavolo *-- Giocata : giocate
+Giocata --> Giocatore
+Giocata --> Carta
+Squadra o-- "2" Giocatore
+
+GameController --> Partita
+GameController --> Profilo
+GameController --> GestoreProfili
+GameController ..> AudioManager
+GestoreProfili o-- Profilo : profili
+
+JBriscola --> ProfiloPanel
+JBriscola --> GiocoPanel
+JBriscola --> GestoreProfili
+ProfiloPanel --> GestoreProfili
+ProfiloPanel ..> Immagini
+GiocoPanel --> GameController
+GiocoPanel *-- CartaPanel
+CartaPanel ..> Immagini

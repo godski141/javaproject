@@ -1,0 +1,7 @@
+Sample audio del gioco:
+fonte: https://pixabay.com
+licenza: Pixabay Content License (uso gratuito, anche senza attribuzione)
+
+File: carta.wav, presa.wav, vittoria.wav, sconfitta.wav
+Scaricati in mp3 e convertiti in wav (PCM 16 bit) perche' Java Sound non
+riproduce gli mp3.
