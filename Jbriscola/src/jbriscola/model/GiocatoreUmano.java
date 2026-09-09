@@ -1,8 +1,7 @@
 package jbriscola.model;
 
 /**
- * Il giocatore umano. La carta non la decide il model: la sceglie l'utente
- * dalla view, quindi qui scegliCarta non viene usato per decidere da solo.
+ * giocatore umano, la carta la sceglie dalla view non da solo
  */
 public class GiocatoreUmano extends Giocatore {
 
@@ -12,7 +11,7 @@ public class GiocatoreUmano extends Giocatore {
 
 	@Override
 	public Carta scegliCarta(Tavolo tavolo, Seme briscola) {
-		//la scelta arriva dall'interazione dell'utente, non da qui
+		//la scelta arriva dalla view, non da qui
 		return null;
 	}
 }

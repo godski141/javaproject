@@ -18,8 +18,8 @@ import jbriscola.model.GestoreProfili;
 import jbriscola.model.Profilo;
 
 /**
- * Schermata iniziale: scegli un profilo gia salvato oppure creane uno nuovo,
- * vedi le statistiche e l'avatar, e avvii la partita.
+ * schermata iniziale: scegli un profilo o creane uno nuovo,
+ * vedi le statistiche e l'avatar, e avvii la partita
  */
 public class ProfiloPanel extends JPanel {
 
@@ -30,10 +30,10 @@ public class ProfiloPanel extends JPanel {
 	private final JLabel statistiche;
 	private final JLabel anteprimaAvatar; //mostra l'avatar del profilo scelto
 	private final JTextField nuovoNick;
-	private final JPanel scelteAvatar;     //i bottoni-immagine per scegliere l'avatar
-	private String avatarScelto;            //nome file dell'avatar selezionato per il nuovo profilo
+	private final JPanel scelteAvatar;     //bottoni-immagine per scegliere l'avatar
+	private String avatarScelto;            //file avatar scelto per il nuovo profilo
 
-	//la finestra principale mi dice cosa fare quando si preme gioca
+	//la finestra principale dice cosa fare quando premo gioca
 	public interface Avvio {
 		void avviaPartita(Profilo profilo);
 	}
@@ -46,8 +46,7 @@ public class ProfiloPanel extends JPanel {
 		JLabel titolo = new JLabel("JBriscola", JLabel.CENTER);
 		add(titolo, BorderLayout.NORTH);
 
-		//pannello centrale in colonna: BoxLayout rispetta le dimensioni delle immagini
-		//(con GridLayout le righe avevano tutte la stessa altezza e croppavano l'avatar)
+		//boxlayout in colonna, con gridlayout le righe croppavano l'avatar
 		JPanel centro = new JPanel();
 		centro.setLayout(new BoxLayout(centro, BoxLayout.Y_AXIS));
 
@@ -144,7 +143,7 @@ public class ProfiloPanel extends JPanel {
 		return gestore.trova(sel.toString());
 	}
 
-	//aggiorna avatar e statistiche del profilo attualmente scelto nella combo
+	//aggiorna avatar e statistiche del profilo scelto nella combo
 	private void aggiornaProfiloMostrato() {
 		Profilo p = profiloSelezionato();
 		if (p == null) {
@@ -164,15 +163,18 @@ public class ProfiloPanel extends JPanel {
 			JOptionPane.showMessageDialog(this, "Inserisci un nickname");
 			return;
 		}
+
 		if (avatarScelto == null) {
 			JOptionPane.showMessageDialog(this, "Scegli un avatar");
 			return;
 		}
+
 		Profilo p = gestore.crea(nick, avatarScelto);
 		if (p == null) {
 			JOptionPane.showMessageDialog(this, "Nickname gia esistente");
 			return;
 		}
+
 		nuovoNick.setText("");
 		aggiornaElenco();
 		elenco.setSelectedItem(nick);

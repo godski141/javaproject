@@ -16,8 +16,8 @@ import jbriscola.observer.Observable;
 import jbriscola.observer.Observer;
 
 /**
- * Il tavolo di gioco. E' un observer della partita: ogni volta che la partita
- * notifica un cambiamento, ridisegna mano, tavolo, briscola e punteggi.
+ * tavolo di gioco, observer della partita
+ * a ogni notifica ridisegna mano, tavolo, briscola e punteggi
  */
 public class GiocoPanel extends JPanel implements Observer {
 
@@ -25,7 +25,7 @@ public class GiocoPanel extends JPanel implements Observer {
 	private final Runnable tornaAlMenu; //cosa fare a fine partita
 
 	private final JPanel pannelloMano;     //le mie carte cliccabili
-	private final JPanel pannelloTavolo;    //le carte giocate nel giro
+	private final JPanel pannelloTavolo;     //le carte giocate nel giro
 	private final JLabel etichettaBriscola;
 	private final JLabel etichettaPunti;
 	private final JLabel etichettaInfo;
@@ -35,7 +35,7 @@ public class GiocoPanel extends JPanel implements Observer {
 		this.tornaAlMenu = tornaAlMenu;
 		setLayout(new BorderLayout(5, 5));
 		setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-		setBackground(new Color(0, 110, 60)); //verde tavolo, piatto
+		setBackground(new Color(0, 110, 60)); //verde tavolo
 
 		//in alto: briscola e punteggi
 		JPanel alto = new JPanel(new FlowLayout(FlowLayout.LEFT));
@@ -52,7 +52,7 @@ public class GiocoPanel extends JPanel implements Observer {
 		pannelloTavolo.setOpaque(false);
 		add(pannelloTavolo, BorderLayout.CENTER);
 
-		//basso: la mia mano + un'etichetta di stato
+		//basso: la mia mano + etichetta di stato
 		JPanel basso = new JPanel(new BorderLayout());
 		basso.setOpaque(false);
 		etichettaInfo = new JLabel(" ");
@@ -64,7 +64,7 @@ public class GiocoPanel extends JPanel implements Observer {
 		add(basso, BorderLayout.SOUTH);
 	}
 
-	//avvia una nuova partita registrandosi come observer
+	//avvio la partita e mi registro come observer
 	public void avvia() {
 		controller.nuovaPartita(this);
 		aggiornaTutto();
@@ -84,6 +84,7 @@ public class GiocoPanel extends JPanel implements Observer {
 		Partita p = controller.getPartita();
 		if (p == null)
 			return;
+
 		etichettaBriscola.setForeground(Color.WHITE);
 		etichettaBriscola.setText("Briscola: " + p.getBriscola());
 		etichettaPunti.setForeground(Color.WHITE);
@@ -108,7 +109,7 @@ public class GiocoPanel extends JPanel implements Observer {
 			var g = giocata.getGiocatore();
 			boolean alleato = miaSquadra.contiene(g);
 
-			//metto nome sopra la carta e coloro chi e della mia squadra
+			//nome sopra la carta, colorato se è della mia squadra
 			JLabel nome = new JLabel(g == controller.getUmano() ? "Tu" : g.getNome(), JLabel.CENTER);
 			nome.setForeground(alleato ? new Color(120, 230, 120) : new Color(255, 180, 180));
 
@@ -116,7 +117,7 @@ public class GiocoPanel extends JPanel implements Observer {
 			//bordo verde per gli alleati, rosso per gli avversari
 			cp.setBorder(BorderFactory.createLineBorder(
 					alleato ? new Color(40, 200, 40) : new Color(200, 40, 40), 3));
-			//l'ultima carta e quella appena giocata: la faccio comparire con l'effetto pop-in
+			//l'ultima carta è quella appena giocata, ci metto il pop-in
 			if (i == giocate.size() - 1)
 				cp.popIn();
 
@@ -124,6 +125,7 @@ public class GiocoPanel extends JPanel implements Observer {
 			cella.setOpaque(false);
 			cella.add(nome, BorderLayout.NORTH);
 			cella.add(cp, BorderLayout.CENTER);
+			
 			cella.add(etichettaCarta(giocata.getCarta()), BorderLayout.SOUTH);
 			pannelloTavolo.add(cella);
 		}
@@ -144,7 +146,7 @@ public class GiocoPanel extends JPanel implements Observer {
 				}
 				@Override
 				public void mouseEntered(java.awt.event.MouseEvent e) {
-					cp.setScala(1.15f); //un po' piu grande quando ci passo sopra
+					cp.setScala(1.15f); //un po' piu grande al passaggio
 				}
 				@Override
 				public void mouseExited(java.awt.event.MouseEvent e) {
@@ -180,7 +182,8 @@ public class GiocoPanel extends JPanel implements Observer {
 			msg = "Hai vinto!";
 		else
 			msg = "Hai perso!";
-		//mostro l'esito col punteggio finale, poi torno al menu
+
+		//esito col punteggio finale, poi torno al menu
 		msg += "\n" + p.getSquadraA().getNome() + " " + p.getSquadraA().getPunti()
 				+ "  -  " + p.getSquadraB().getNome() + " " + p.getSquadraB().getPunti();
 		javax.swing.JOptionPane.showMessageDialog(this, msg);

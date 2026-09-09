@@ -13,8 +13,8 @@ import jbriscola.model.Carta;
 import jbriscola.model.Seme;
 
 /**
- * Carica e ridimensiona le immagini delle carte da resources/cards.
- * Tiene una cache cosi non rileggo lo stesso file ogni volta.
+ * carica e ridimensiona le immagini da resources
+ * tiene una cache cosi non rileggo lo stesso file ogni volta
  */
 public class Immagini {
 
@@ -25,26 +25,28 @@ public class Immagini {
 	private static final String CARTELLA_AVATAR = "resources/avatar/";
 	private static final Map<String, ImageIcon> cache = new HashMap<>();
 
-	//i nomi dei file avatar disponibili nella cartella, ordinati
+	//nomi dei file avatar disponibili nella cartella, ordinati
 	public static List<String> avatarDisponibili() {
 		File dir = new File(CARTELLA_AVATAR);
 		File[] file = dir.listFiles((d, nome) ->
 				nome.toLowerCase().endsWith(".png") || nome.toLowerCase().endsWith(".jpg"));
 		if (file == null)
 			return List.of();
+
 		return Stream.of(file)
 				.map(File::getName)
 				.sorted()
 				.collect(Collectors.toList());
 	}
 
-	//carica un avatar ridimensionato alla dimensione richiesta (quadrato)
+	//carica un avatar ridimensionato, quadrato
 	public static ImageIcon avatar(String nomeFile, int lato) {
 		if (nomeFile == null || nomeFile.isEmpty())
 			return null;
 		String chiave = "avatar:" + nomeFile + ":" + lato;
 		if (cache.containsKey(chiave))
 			return cache.get(chiave);
+
 		ImageIcon icona = null;
 		File f = new File(CARTELLA_AVATAR + nomeFile);
 		if (f.exists()) {
@@ -81,10 +83,11 @@ public class Immagini {
 		}
 	}
 
-	//carica dal file, scala e mette in cache; null se il file non c'e
+	//carica dal file, scala e mette in cache, null se manca il file
 	private static ImageIcon carica(String nome) {
 		if (cache.containsKey(nome))
 			return cache.get(nome);
+
 		ImageIcon icona = null;
 		File f = new File(CARTELLA + nome);
 		if (f.exists()) {

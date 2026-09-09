@@ -12,31 +12,32 @@ import javax.swing.Timer;
 import jbriscola.model.Carta;
 
 /**
- * Disegna una singola carta. Se l'immagine c'e la mostra, altrimenti disegna
- * un rettangolo bianco con scritto il valore e il seme (cosi funziona anche
- * senza immagini). Gestisce anche gli effetti di fade e di ingrandimento.
+ * disegna una carta, se manca l'immagine fa un rettangolo con valore e seme
+ * gestisce anche gli effetti di fade e ingrandimento
  */
 public class CartaPanel extends JComponent {
 
 	private Carta carta;
 	private boolean coperta; //se true mostro il retro
-	private float alpha = 1f; //trasparenza, per l'effetto fade (0 = invisibile, 1 = pieno)
-	private float scala = 1f; //fattore di ingrandimento (1 = dimensione normale)
+	private float alpha = 1f; //trasparenza per il fade
+	private float scala = 1f; //fattore di ingrandimento
 
 	public CartaPanel(Carta carta) {
 		this.carta = carta;
 		this.coperta = false;
+
 		setPreferredSize(new Dimension(Immagini.LARGHEZZA, Immagini.ALTEZZA));
 	}
 
-	//effetto "pop-in": la carta appare in dissolvenza e cresce dal piccolo al normale
+	//la carta appare in dissolvenza e cresce dal piccolo al normale
 	public void popIn() {
 		alpha = 0f;
 		scala = 0.5f;
+
 		Timer t = new Timer(25, null);
 		t.addActionListener(e -> {
-			alpha += 0.1f;     //la trasparenza sale verso 1
-			scala += 0.06f;    //la dimensione cresce verso 1
+			alpha += 0.1f;     //trasparenza verso 1
+			scala += 0.06f;    //dimensione verso 1
 			if (alpha >= 1f && scala >= 1f) {
 				alpha = 1f;
 				scala = 1f;
@@ -47,7 +48,7 @@ public class CartaPanel extends JComponent {
 		t.start();
 	}
 
-	//imposta subito un ingrandimento fisso (usato per l'hover col mouse)
+	//ingrandimento fisso per l'hover del mouse
 	public void setScala(float s) {
 		this.scala = s;
 		repaint();
@@ -70,11 +71,11 @@ public class CartaPanel extends JComponent {
 		//trasparenza corrente per il fade
 		g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
 
-		//ingrandimento: parto dal centro del componente cosi cresce/rimpicciolisce verso il centro
+		//ingrandisco dal centro cosi resta centrato
 		int w = getWidth();
 		int h = getHeight();
-		g2.translate(w / 2.0, h / 2.0); //sposto l'origine al centro
-		g2.scale(scala, scala);          //applico il fattore di scala
+		g2.translate(w / 2.0, h / 2.0); //centro l'origine
+		g2.scale(scala, scala);          //applico la scala
 		g2.translate(-w / 2.0, -h / 2.0); //riporto l'origine in alto a sinistra
 
 		ImageIcon icona = coperta ? Immagini.retro() : Immagini.carta(carta);
@@ -82,6 +83,7 @@ public class CartaPanel extends JComponent {
 			g2.drawImage(icona.getImage(), 0, 0, this);
 			return;
 		}
+
 		//fallback se manca l'immagine: rettangolo col testo
 		g2.setColor(Color.WHITE);
 		g2.fillRect(0, 0, w - 1, h - 1);

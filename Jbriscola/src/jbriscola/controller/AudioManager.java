@@ -9,9 +9,8 @@ import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 
 /**
- * Riproduce i sample audio del gioco. E' un singleton: una sola istanza per
- * tutto il programma. Se un file audio non c'e, non fa niente (cosi il gioco
- * funziona anche senza i suoni).
+ * riproduce i suoni del gioco, è un singleton (una sola istanza)
+ * se manca il file audio non fa niente, il gioco va avanti lo stesso
  */
 public class AudioManager {
 
@@ -24,14 +23,16 @@ public class AudioManager {
 	public static AudioManager getInstance() {
 		if (instance == null)
 			instance = new AudioManager();
+
 		return instance;
 	}
 
-	//riproduce il file audio col nome dato (es. "carta.wav")
+	//suona il file dato, tipo "carta.wav"
 	public void play(String nomeFile) {
 		File f = new File(CARTELLA + nomeFile);
 		if (!f.exists())
-			return; //nessun suono se manca il file
+			return; //file non trovato, niente suono
+
 		try {
 			InputStream in = new BufferedInputStream(new FileInputStream(f));
 			AudioInputStream audioIn = AudioSystem.getAudioInputStream(in);

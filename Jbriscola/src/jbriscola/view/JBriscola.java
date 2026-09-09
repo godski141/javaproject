@@ -8,8 +8,8 @@ import jbriscola.model.GestoreProfili;
 import jbriscola.model.Profilo;
 
 /**
- * Finestra principale del gioco e punto di avvio (contiene il main).
- * Usa un CardLayout per passare dalla schermata del profilo a quella di gioco.
+ * finestra principale del gioco, contiene il main
+ * usa un CardLayout per passare dalla schermata del profilo a quella di gioco
  */
 public class JBriscola extends JFrame {
 
@@ -19,6 +19,7 @@ public class JBriscola extends JFrame {
 	public JBriscola() {
 		setTitle("JBriscola");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
 		setSize(700, 500);
 		setLocationRelativeTo(null);
 
@@ -30,7 +31,7 @@ public class JBriscola extends JFrame {
 		mostraMenu();
 	}
 
-	//mostra la schermata profilo; la ricreo ogni volta cosi le statistiche sono aggiornate
+	//mostro il profilo, lo ricreo ogni volta cosi le statistiche sono aggiornate
 	private void mostraMenu() {
 		ProfiloPanel profilo = new ProfiloPanel(gestore, this::iniziaGioco);
 		add(profilo, "profilo");

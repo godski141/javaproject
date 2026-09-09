@@ -1,8 +1,8 @@
 package jbriscola.model;
 
 /**
- * Una carta del mazzo: ha un seme e un valore da 1 a 10.
- * Una volta creata non cambia piu.
+ * carta del mazzo, seme + valore da 1 a 10
+ * una volta creata non cambia piu
  */
 public class Carta {
 
@@ -10,13 +10,14 @@ public class Carta {
 	private final int valore;
 
 	/**
-	 * Crea una carta.
-	 * @param seme il seme della carta
-	 * @param valore il valore, da 1 a 10
+	 * crea la carta
+	 * @param seme seme della carta
+	 * @param valore valore da 1 a 10
 	 */
 	public Carta(Seme seme, int valore) {
 		if (valore < 1 || valore > 10)
 			throw new IllegalArgumentException("valore carta non valido: " + valore);
+
 		this.seme = seme;
 		this.valore = valore;
 	}
@@ -30,7 +31,7 @@ public class Carta {
 	}
 
 	/**
-	 * Punti che vale la carta nella briscola.
+	 * punti della carta per il conteggio
 	 * @return asso 11, tre 10, re 4, cavallo 3, fante 2, le altre 0
 	 */
 	public int getPunti() {
@@ -45,9 +46,9 @@ public class Carta {
 	}
 
 	/**
-	 * Forza della carta, serve a stabilire chi vince la presa.
-	 * L'ordine e asso, tre, re, cavallo, fante, poi 7 6 5 4 2.
-	 * @return un numero piu alto per le carte piu forti
+	 * quanto pesa la carta per vincere la presa
+	 * ordine asso tre re cavallo fante poi 7 6 5 4 2
+	 * @return piu alto = carta piu forte
 	 */
 	public int getForza() {
 		switch (valore) {
@@ -64,13 +65,14 @@ public class Carta {
 	public boolean equals(Object o) {
 		if (this == o) return true;
 		if (!(o instanceof Carta)) return false;
+
 		Carta altra = (Carta) o;
 		return valore == altra.valore && seme == altra.seme;
 	}
 
 	@Override
 	public int hashCode() {
-		return seme.hashCode() * 31 + valore;
+		return valore; //le carte stanno in liste, non serve un hash preciso
 	}
 
 	@Override

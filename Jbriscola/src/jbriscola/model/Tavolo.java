@@ -5,8 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Il tavolo della presa in corso: tiene le carte giocate nel giro,
- * nell'ordine in cui sono state messe, con il giocatore che le ha giocate.
+ * tavolo della presa in corso, carte giocate in ordine con chi le ha messe
  */
 public class Tavolo {
 
@@ -43,12 +42,12 @@ public class Tavolo {
 		return giocate;
 	}
 
-	//le sole carte sul tavolo, comodo per l'AI
+	//solo le carte sul tavolo, comodo per l'ai
 	public List<Carta> getCarte() {
 		return giocate.stream().map(Giocata::getCarta).collect(Collectors.toList());
 	}
 
-	//il seme della prima carta giocata: e quello che gli altri dovrebbero seguire
+	//seme della prima carta giocata, quello da seguire
 	public Seme getSemeApertura() {
 		if (giocate.isEmpty())
 			return null;
@@ -59,45 +58,48 @@ public class Tavolo {
 		return giocate.isEmpty();
 	}
 
-	//svuota il tavolo per la presa successiva
+	//svuota il tavolo per la presa dopo
 	public void pulisci() {
 		giocate.clear();
 	}
 
-	//tutte le carte ammucchiate dalla presa, per darle al vincitore
+	//carte della presa, da dare al vincitore
 	public List<Carta> raccogliCarte() {
 		return giocate.stream().map(Giocata::getCarta).collect(Collectors.toList());
 	}
 
 	/**
-	 * Stabilisce chi vince la presa secondo le regole della briscola.
-	 * @param briscola il seme di briscola della partita
-	 * @return il giocatore che vince la presa, null se il tavolo e vuoto
+	 * chi vince la presa secondo le regole della briscola
+	 * @param briscola seme di briscola della partita
+	 * @return giocatore che vince la presa, null se il tavolo è vuoto
 	 */
 	public Giocatore vincitore(Seme briscola) {
 		if (giocate.isEmpty())
 			return null;
+
 		Giocata migliore = giocate.get(0);
 		for (int i = 1; i < giocate.size(); i++) {
 			Giocata sfidante = giocate.get(i);
 			if (batte(sfidante.getCarta(), migliore.getCarta(), briscola))
 				migliore = sfidante;
 		}
+
 		return migliore.getGiocatore();
 	}
 
-	//true se la carta a batte la carta b, considerando briscola e seme di apertura
+	//a batte b? guardo briscola e seme di apertura
 	private boolean batte(Carta a, Carta b, Seme briscola) {
 		boolean aBriscola = a.getSeme() == briscola;
 		boolean bBriscola = b.getSeme() == briscola;
+
 		if (aBriscola && !bBriscola)
 			return true;
 		if (!aBriscola && bBriscola)
 			return false;
-		//stesso seme (entrambe briscola o nessuna): conta solo se a segue il seme di b
+		//stesso seme (entrambe briscola o nessuna), vince chi ha piu forza
 		if (a.getSeme() == b.getSeme())
 			return a.getForza() > b.getForza();
-		//a ha cambiato seme e non e briscola: non puo vincere
+		//seme diverso e non briscola, non puo vincere
 		return false;
 	}
 }

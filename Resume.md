@@ -68,6 +68,7 @@ Ho scritto le prime tre classi del model, dentro `src/jbriscola/model/`.
 
 Ho ridefinito `equals`/`hashCode` (due carte sono uguali se hanno stesso seme e valore) e `toString` (per stampe leggibili).
 
+// Studiare lo stream
 **`Mazzo`**: contiene le 40 carte. Nel costruttore le genero con uno **Stream** (per ogni seme, i valori 1-10) — questo copre la specifica sull'uso degli `Stream<T>`. Metodi: `mescola()` (usa `Collections.shuffle`), `pesca()` (toglie la carta in cima), `isVuoto()`, `carteRimaste()`.
 
 **Verifica fatta**: il mazzo crea 40 carte e la somma totale dei punti è **120**, che è il punteggio corretto di una partita di Briscola. I punti delle singole carte tornano.
@@ -87,6 +88,7 @@ Ho aggiunto le classi che fanno giocare le carte.
 **`GiocatoreAI`**: estende Giocatore, strategia semplice a regole base:
 - se apre il giro, gioca la carta che vale **meno punti** (non spreca i carichi);
 - se risponde, cerca la carta **più economica con cui riuscirebbe a vincere** la presa; se può vincere e sul tavolo ci sono punti da prendere, la gioca; altrimenti scarta la più bassa.
+//Studiare questo stream
 Per decidere usa gli **Stream** (`min`, `filter`, `mapToInt`).
 
 **`Tavolo`**: rappresenta la presa in corso, cioè le carte messe in questo giro con il giocatore che le ha giocate (classe interna `Giocata`). Sa qual è il **seme di apertura** (la prima carta giocata) e soprattutto sa calcolare il **vincitore** della presa secondo le regole della Briscola:

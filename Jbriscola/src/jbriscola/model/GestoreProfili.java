@@ -9,9 +9,8 @@ import java.util.List;
 import java.util.Properties;
 
 /**
- * Carica e salva i profili su un file di testo (formato properties), cosi le
- * statistiche restano memorizzate fra una sessione e l'altra.
- * Per ogni profilo salvo nickname, avatar e le tre statistiche.
+ * carica e salva i profili su un file properties
+ * cosi le statistiche restano memorizzate anche dopo aver chiuso il gioco
  */
 public class GestoreProfili {
 
@@ -29,9 +28,9 @@ public class GestoreProfili {
 	}
 
 	/**
-	 * Cerca un profilo per nickname.
-	 * @param nickname il nickname da cercare
-	 * @return il profilo trovato, null se non esiste
+	 * cerca il profilo con questo nickname
+	 * @param nickname nickname da cercare
+	 * @return profilo trovato, o null se non c'è
 	 */
 	public Profilo trova(String nickname) {
 		return profili.stream()
@@ -41,25 +40,27 @@ public class GestoreProfili {
 	}
 
 	/**
-	 * Crea un nuovo profilo, se il nickname e libero, e lo salva.
-	 * @param nickname il nickname del nuovo profilo
-	 * @param avatar il nome del file avatar scelto
-	 * @return il profilo creato, null se il nickname esiste gia
+	 * crea un profilo nuovo se il nickname è libero, e salva subito
+	 * @param nickname nickname del nuovo profilo
+	 * @param avatar file avatar scelto
+	 * @return profilo creato, o null se il nickname esiste gia
 	 */
 	public Profilo crea(String nickname, String avatar) {
 		if (trova(nickname) != null)
 			return null;
+
 		Profilo p = new Profilo(nickname, avatar);
 		profili.add(p);
 		salva();
 		return p;
 	}
 
-	//legge i profili dal file, se esiste
+	//legge i profili dal file, se c'è
 	private void carica() {
 		File f = new File(FILE);
 		if (!f.exists())
 			return;
+
 		Properties prop = new Properties();
 		try (FileInputStream in = new FileInputStream(f)) {
 			prop.load(in);
@@ -67,10 +68,12 @@ public class GestoreProfili {
 			e.printStackTrace();
 			return;
 		}
-		//la chiave "nicknames" contiene la lista separata da virgola
+
+		//nicknames tiene la lista separata da virgole
 		String elenco = prop.getProperty("nicknames", "");
 		if (elenco.isEmpty())
 			return;
+
 		for (String nick : elenco.split(",")) {
 			String avatar = prop.getProperty(nick + ".avatar", "");
 			Profilo p = new Profilo(nick, avatar);
@@ -90,7 +93,7 @@ public class GestoreProfili {
 		}
 	}
 
-	//scrive tutti i profili sul file
+	//scrive tutto sul file
 	public void salva() {
 		Properties prop = new Properties();
 		String elenco = String.join(",",
@@ -103,6 +106,7 @@ public class GestoreProfili {
 			prop.setProperty(n + ".vinte", String.valueOf(p.getVinte()));
 			prop.setProperty(n + ".perse", String.valueOf(p.getPerse()));
 		}
+
 		try (FileOutputStream out = new FileOutputStream(FILE)) {
 			prop.store(out, "profili jbriscola");
 		} catch (IOException e) {

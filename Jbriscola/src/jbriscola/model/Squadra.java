@@ -3,8 +3,7 @@ package jbriscola.model;
 import java.util.List;
 
 /**
- * Una squadra di due giocatori. In una partita 2 vs 2 i punti delle carte
- * vinte dai due compagni si sommano.
+ * squadra di due giocatori, i punti delle carte vinte dai compagni si sommano
  */
 public class Squadra {
 
@@ -14,6 +13,7 @@ public class Squadra {
 
 	public Squadra(String nome, Giocatore primo, Giocatore secondo) {
 		this.nome = nome;
+
 		this.primo = primo;
 		this.secondo = secondo;
 	}
@@ -34,7 +34,7 @@ public class Squadra {
 		return g == primo || g == secondo;
 	}
 
-	//somma i punti di tutte le carte vinte dai due compagni
+	//somma i punti delle carte vinte dai due compagni
 	public int getPunti() {
 		return List.of(primo, secondo).stream()
 				.flatMap(g -> g.getCarteVinte().stream())

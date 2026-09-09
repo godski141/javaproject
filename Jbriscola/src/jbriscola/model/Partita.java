@@ -5,9 +5,9 @@ import java.util.List;
 import jbriscola.observer.Observable;
 
 /**
- * Il cuore del gioco: gestisce una partita 2 vs 2 di briscola.
- * Distribuisce le carte, tiene il giro dei turni, risolve le prese e conta
- * i punti. Estende Observable, quindi avvisa la view a ogni cambiamento.
+ * gestisce una partita 2 vs 2 di briscola
+ * distribuisce le carte, tiene i turni, risolve le prese e conta i punti
+ * estende Observable per avvisare la view a ogni cambiamento
  */
 public class Partita extends Observable {
 
@@ -18,13 +18,13 @@ public class Partita extends Observable {
 	private final Tavolo tavolo;
 
 	private Seme briscola;
-	private Carta cartaBriscola; //la carta scoperta che fissa la briscola
-	private int turno; //indice nel giro di chi deve giocare ora
-	private Giocatore primoDiMano; //chi ha aperto la presa corrente
+	private Carta cartaBriscola; //carta scoperta per la briscola
+	private int turno; //indice di chi deve giocare ora
+	private Giocatore primoDiMano; //chi ha aperto il giro corrente
 
 	/**
-	 * Crea una partita 2 vs 2.
-	 * @param umano il giocatore umano
+	 * crea la partita 2 vs 2
+	 * @param umano giocatore umano
 	 * @param bot i tre giocatori artificiali
 	 */
 	public Partita(Giocatore umano, List<GiocatoreAI> bot) {
@@ -33,7 +33,7 @@ public class Partita extends Observable {
 		giocatori.add(umano);
 		giocatori.addAll(bot);
 
-		//squadre a coppie alterne: 0 e 2 contro 1 e 3 (compagni seduti di fronte)
+		//squadre a coppie alterne: 0 e 2 contro 1 e 3 (compagni di fronte)
 		squadraA = new Squadra("Noi", giocatori.get(0), giocatori.get(2));
 		squadraB = new Squadra("Loro", giocatori.get(1), giocatori.get(3));
 
@@ -42,12 +42,11 @@ public class Partita extends Observable {
 	}
 
 	/**
-	 * Prepara la partita: mescola il mazzo, scopre la briscola e distribuisce
-	 * tre carte a ogni giocatore.
+	 * prepara la partita: mescola, scopre la briscola, distribuisce tre carte a testa
 	 */
 	public void inizia() {
 		mazzo.mescola();
-		//la briscola e l'ultima carta: la tengo da parte, verra pescata per ultima
+		//la briscola è l'ultima carta, la tengo da parte
 		cartaBriscola = mazzo.pesca();
 		briscola = cartaBriscola.getSeme();
 
@@ -66,17 +65,18 @@ public class Partita extends Observable {
 	}
 
 	/**
-	 * Gioca una carta per il giocatore di turno e fa avanzare il giro.
-	 * @param c la carta giocata
+	 * gioca una carta per chi è di turno e fa avanzare il giro
+	 * @param c carta giocata
 	 */
 	public void giocaCarta(Carta c) {
 		Giocatore g = giocatoreDiTurno();
 		g.giocaCarta(c);
 		tavolo.gioca(g, c);
+
 		notifyObservers(Evento.CARTA_GIOCATA);
 
-		//se non e ancora pieno passo il turno; se e pieno aspetto che il
-		//controller chiuda la presa (cosi le 4 carte restano un attimo a video)
+		//se non è ancora pieno passo il turno, se è pieno aspetto che il
+		//controller chiuda la presa (le 4 carte restano un attimo a video)
 		if (tavolo.getGiocate().size() < giocatori.size())
 			turno = (turno + 1) % giocatori.size();
 	}
@@ -87,8 +87,8 @@ public class Partita extends Observable {
 	}
 
 	/**
-	 * Chiude la presa: assegna le carte al vincitore, fa pescare tutti e
-	 * prepara il giro successivo.
+	 * chiude la presa: assegna le carte al vincitore, fa pescare tutti,
+	 * prepara il giro successivo
 	 */
 	public void chiudiPresa() {
 		Giocatore vincitore = tavolo.vincitore(briscola);
@@ -102,7 +102,7 @@ public class Partita extends Observable {
 
 		pesca();
 
-		//se nessuno ha piu carte la partita e finita
+		//se nessuno ha piu carte la partita è finita
 		if (giocatori.stream().noneMatch(Giocatore::haCarte))
 			notifyObservers(Evento.PARTITA_FINITA);
 	}
@@ -116,12 +116,13 @@ public class Partita extends Observable {
 			Giocatore g = giocatori.get((start + i) % giocatori.size());
 			Carta pescata = mazzo.pesca();
 			if (pescata == null && cartaBriscola != null) {
-				//il mazzo e finito: l'ultimo a pescare prende la briscola scoperta
+				//mazzo finito, l'ultimo a pescare prende la briscola scoperta
 				pescata = cartaBriscola;
 				cartaBriscola = null;
 			}
 			g.aggiungiInMano(pescata);
 		}
+
 		notifyObservers(Evento.CARTE_PESCATE);
 	}
 
@@ -154,8 +155,8 @@ public class Partita extends Observable {
 	}
 
 	/**
-	 * La squadra che ha vinto la partita.
-	 * @return la squadra vincitrice, null se e pareggio (60 a 60)
+	 * squadra che ha vinto la partita
+	 * @return squadra vincitrice, null se è pareggio (60 a 60)
 	 */
 	public Squadra vincitrice() {
 		if (squadraA.getPunti() > squadraB.getPunti())

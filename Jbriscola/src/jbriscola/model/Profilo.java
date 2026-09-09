@@ -1,13 +1,12 @@
 package jbriscola.model;
 
 /**
- * Il profilo di un utente: nickname, immagine avatar e statistiche delle
- * partite (giocate, vinte, perse).
+ * profilo utente: nickname, avatar e statistiche partite (giocate, vinte, perse)
  */
 public class Profilo {
 
 	private String nickname;
-	private String avatar; //nome del file avatar dentro resources/avatar
+	private String avatar; //file avatar dentro resources/avatar
 	private int giocate;
 	private int vinte;
 	private int perse;
@@ -15,6 +14,7 @@ public class Profilo {
 	public Profilo(String nickname, String avatar) {
 		this.nickname = nickname;
 		this.avatar = avatar;
+
 		this.giocate = 0;
 		this.vinte = 0;
 		this.perse = 0;
@@ -55,7 +55,7 @@ public class Profilo {
 		perse++;
 	}
 
-	//per impostare i valori quando ricarico il profilo da file
+	//uso questo quando ricarico il profilo dal file
 	public void setStatistiche(int giocate, int vinte, int perse) {
 		this.giocate = giocate;
 		this.vinte = vinte;

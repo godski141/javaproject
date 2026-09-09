@@ -4,9 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Chi puo essere osservato: tiene una lista di observer e li avvisa.
- * Il model estende questa classe cosi la view si registra e viene aggiornata
- * senza che il model conosca la view.
+ * chi puo essere osservato, tiene gli observer e li avvisa
+ * il model estende questa classe cosi la view si aggiorna senza che il model la conosca
  */
 public abstract class Observable {
 
@@ -21,7 +20,7 @@ public abstract class Observable {
 		observers.remove(o);
 	}
 
-	//avvisa tutti gli observer registrati che lo stato e cambiato
+	//avvisa tutti gli observer che lo stato è cambiato
 	protected void notifyObservers(Object arg) {
 		//copia per evitare problemi se un observer si rimuove durante l'update
 		for (Observer o : new ArrayList<>(observers))

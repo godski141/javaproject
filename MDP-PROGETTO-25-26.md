@@ -54,7 +54,7 @@ Online si trovano moltissime immagini di carte da gioco, e siti con campioni aud
 
 - e) I design pattern adottati, dove  e perché 
 
-- f) l’uso degli stream Stream<T> 
+- f) l’uso degli stream Stream T
 
 - g) altre note progettuali e di sviluppo 
 
@@ -68,7 +68,7 @@ Online si trovano moltissime immagini di carte da gioco, e siti con campioni aud
 
 - 4) Adozione di **Java Swing [2]** o JavaFX [3] per la GUI 
 
-- 5) Utilizzo appropriato di stream Stream<T> 
+- 5) Utilizzo appropriato di stream Stream 
 
 - 6) Riproduzione di audio sample (si veda appendice AudioManager.Java) 
 

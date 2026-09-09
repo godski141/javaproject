@@ -13,9 +13,9 @@ import jbriscola.model.Squadra;
 import jbriscola.observer.Observer;
 
 /**
- * Collega la partita (model) alla GUI. Gestisce il turno del giocatore umano
- * e fa giocare le AI una alla volta con un piccolo ritardo, cosi si vede la
- * partita andare avanti.
+ * collega la partita (model) alla gui
+ * gestisce il turno dell'umano e fa giocare le ai una alla volta con un ritardo,
+ * cosi si vede la partita andare avanti
  */
 public class GameController {
 
@@ -24,17 +24,20 @@ public class GameController {
 	private final Profilo profilo;
 	private final jbriscola.model.GestoreProfili gestore;
 
-	//ritardo fra una giocata AI e l'altra, in millisecondi
+	// ritardo fra una giocata ai e l'altra, in ms
 	private static final int RITARDO_AI = 800;
-	//pausa per lasciare visibili le 4 carte prima di chiudere la presa
+	//pausa per far vedere le 4 carte prima di chiudere la presa
 	private static final int RITARDO_PRESA = 1200;
+
+	private int mosseGiocate; //contatore, tenuto per debug
 
 	public GameController(Profilo profilo, jbriscola.model.GestoreProfili gestore) {
 		this.profilo = profilo;
+
 		this.gestore = gestore;
 	}
 
-	//prepara una nuova partita; la view passa se stessa come observer
+	//prepara la partita, la view si registra come observer
 	public void nuovaPartita(Observer view) {
 		umano = new GiocatoreUmano(profilo.getNickname());
 		List<GiocatoreAI> bot = new ArrayList<>();
@@ -46,7 +49,7 @@ public class GameController {
 		partita.addObserver(view);
 		partita.inizia();
 
-		//se non tocca all'umano, fai partire le AI
+		//se non tocca all'umano fai partire le ai
 		prosegui();
 	}
 
@@ -58,20 +61,21 @@ public class GameController {
 		return umano;
 	}
 
-	//chiamato dalla view quando l'utente clicca una carta della sua mano
+	// chiamato dalla view quando clicco una carta della mano
 	public void giocaUmano(Carta c) {
 		if (partita.giocatoreDiTurno() != umano)
-			return; //non e il tuo turno
+			return; //non tocca a te
 		if (!umano.getMano().contains(c))
 			return;
+
 		partita.giocaCarta(c);
 		AudioManager.getInstance().play("carta.wav");
 		prosegui();
 	}
 
-	//decide il passo successivo: chiudere la presa, far giocare un'AI, o aspettare
+	//decide cosa fare dopo: chiudere la presa, far giocare un'ai, o aspettare
 	private void prosegui() {
-		//presa completa: lascio le 4 carte a video, poi chiudo dopo una pausa
+		//presa piena, lascio le carte a video un attimo poi chiudo
 		if (partita.tavoloPieno()) {
 			Timer t = new Timer(RITARDO_PRESA, e -> {
 				((Timer) e.getSource()).stop();
@@ -92,20 +96,23 @@ public class GameController {
 			return;
 		}
 
-		//tocca all'umano: aspetto il suo click
+		//tocca all'umano, aspetto il click
 		if (partita.giocatoreDiTurno() == umano)
 			return;
 
-		//tocca a un'AI: gioca dopo un piccolo ritardo, poi richiamo prosegui
+		//tocca a un'ai, gioca dopo un ritardo e poi richiamo prosegui
 		Timer t = new Timer(RITARDO_AI, e -> {
 			((Timer) e.getSource()).stop();
 			Giocatore g = partita.giocatoreDiTurno();
 			Carta scelta = g.scegliCarta(partita.getTavolo(), partita.getBriscola());
 			if (scelta == null && g.haCarte())
 				scelta = g.getMano().get(0);
+
 			if (scelta != null) {
 				partita.giocaCarta(scelta);
 				AudioManager.getInstance().play("carta.wav");
+				mosseGiocate++;
+				System.out.println(g.getNome() + " gioca " + scelta + " (mossa " + mosseGiocate + ")");
 			}
 			prosegui();
 		});
@@ -113,7 +120,7 @@ public class GameController {
 		t.start();
 	}
 
-	//aggiorna le statistiche del profilo e salva su file
+	//aggiorna le statistiche e salva
 	private void finePartita() {
 		Squadra vincitrice = partita.vincitrice();
 		if (vincitrice != null && vincitrice.contiene(umano)) {
@@ -123,7 +130,8 @@ public class GameController {
 			profilo.registraSconfitta();
 			AudioManager.getInstance().play("sconfitta.wav");
 		}
-		//in caso di pareggio non tocco le statistiche
+		//pareggio, non tocco niente
+
 		gestore.salva();
 	}
 }

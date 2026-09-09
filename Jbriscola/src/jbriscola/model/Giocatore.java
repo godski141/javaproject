@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Un giocatore della partita. Tiene la mano di carte e le carte vinte.
- * Questa e la base comune fra il giocatore umano e quelli artificiali.
+ * giocatore della partita, tiene la mano e le carte vinte
+ * base comune fra giocatore umano e artificiale
  */
 public abstract class Giocatore {
 
@@ -15,6 +15,7 @@ public abstract class Giocatore {
 
 	public Giocatore(String nome) {
 		this.nome = nome;
+
 		this.mano = new ArrayList<>();
 		this.carteVinte = new ArrayList<>();
 	}
@@ -32,12 +33,12 @@ public abstract class Giocatore {
 			mano.add(c);
 	}
 
-	//toglie la carta dalla mano quando viene giocata
+	//tolgo la carta dalla mano quando la gioco
 	public void giocaCarta(Carta c) {
 		mano.remove(c);
 	}
 
-	//le carte prese vincendo una presa, servono per contare i punti a fine partita
+	//carte vinte con le prese, servono per i punti a fine partita
 	public void aggiungiCarteVinte(List<Carta> prese) {
 		carteVinte.addAll(prese);
 	}
@@ -51,11 +52,10 @@ public abstract class Giocatore {
 	}
 
 	/**
-	 * Decide quale carta giocare. L'umano la sceglie dalla view, l'AI decide
-	 * da sola.
-	 * @param tavolo le carte gia giocate nel giro
-	 * @param briscola il seme di briscola
-	 * @return la carta da giocare
+	 * Sceglie la carta da giocare, l'umano la sceglie dalla view, l'ai da sola
+	 * @param tavolo carte gia giocate nel giro
+	 * @param briscola seme di briscola
+	 * @return carta da giocare
 	 */
 	public abstract Carta scegliCarta(Tavolo tavolo, Seme briscola);
 }

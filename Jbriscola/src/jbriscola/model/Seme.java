@@ -1,7 +1,7 @@
 package jbriscola.model;
 
 /**
- * I quattro semi del mazzo di carte italiane.
+ * i 4 semi del mazzo di carte italiane
  */
 public enum Seme {
 	BASTONI,
